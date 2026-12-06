@@ -1,5 +1,15 @@
 # @ai-hero/sandcastle
 
+## 0.20.0
+
+### Minor Changes
+
+- 889783f: `timeouts.worktreeCreationMs` sets how long creating the worktree may take (default 30 seconds, as before). Creating a worktree checks out the whole source branch, which can take longer than 30 seconds on a slow disk or in a repo with large files, and until now the limit could not be raised. It also bounds the prune of stale worktrees that runs first. `run()`, `interactive()`, `createSandbox()` and `createWorktree()` all take it.
+
+### Patch Changes
+
+- aa51115: `podman()` removes its container after Ctrl+C even when `podman rm` takes longer than 5 seconds, as it can under load. The removal used to be cut off after 5 seconds, leaving the container `Exited` until you removed it by hand. Sandcastle still waits at most 5 seconds before exiting, then hands the removal to a detached `podman rm` that finishes in the background.
+
 ## 0.19.0
 
 ### Minor Changes
